@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohenjo-daro (c. 2200 BCE) — Interactive WebGL 3D Reconstruction</title>
+  </head>
+  <body>
+    <div id="app" class="md-shell">
+      <div id="viewport" class="md-viewport" aria-label="Interactive 3D WebGL view of Mohenjo-daro"></div>
+
+      <!-- Loading curtain -->
+      <div id="loader" class="md-loader" role="status" aria-live="polite">
+        <div class="md-loader-card">
+          <div class="md-kicker">Indus Valley Civilization · c. 2200 BCE</div>
+          <h1 class="md-loader-title">Mohenjo-daro 3D</h1>
+          <p id="loader-status" class="md-loader-sub">Loading Blender glTF architecture…</p>
+          <progress id="loader-progress" class="md-progress" max="100" value="15"></progress>
+        </div>
+      </div>
+
+      <!-- Top-left archival header & collapsible control panel -->
+      <aside class="md-panel" id="control-panel">
+        <div class="md-panel-header">
+          <div>
+            <div class="md-kicker">Blender → WebGL 2.0</div>
+            <h1 class="md-title">Mohenjo-daro</h1>
+            <p class="md-subtitle">Mature Harappan City · c. 2200 BCE</p>
+          </div>
+          <button type="button" id="toggle-panel-btn" class="md-icon-btn" aria-expanded="true" title="Collapse controls">
+            −
+          </button>
+        </div>
+
+        <div id="panel-body" class="md-panel-body">
+          <!-- Sun / Time of Day -->
+          <section class="md-section">
+            <div class="md-section-head">
+              <label for="sun-slider" class="md-label">Sun Angle</label>
+              <span id="sun-readout" class="md-pill">Golden Hour · 18°</span>
+            </div>
+            <input
+              id="sun-slider"
+              class="md-range"
+              type="range"
+              min="5"
+              max="68"
+              step="1"
+              value="18"
+            />
+            <div class="md-range-labels">
+              <span>Dawn</span>
+              <span>Golden</span>
+              <span>Midday</span>
+            </div>
+          </section>
+
+          <!-- Render mode & toggles -->
+          <section class="md-section">
+            <div class="md-label">Inspection &amp; Guides</div>
+            <div class="md-btn-grid">
+              <button type="button" id="btn-pins" class="md-toggle is-active">Landmark Pins</button>
+              <button type="button" id="btn-orbit" class="md-toggle">Auto-Orbit</button>
+              <button type="button" id="btn-clay" class="md-toggle">Clay Study</button>
+              <button type="button" id="btn-wire" class="md-toggle">Wireframe</button>
+            </div>
+          </section>
+
+          <!-- Scene Layers (matching Blender collections) -->
+          <section class="md-section">
+            <div class="md-label">City Layers</div>
+            <div class="md-layer-list" id="layer-toggles"></div>
+          </section>
+
+          <!-- Controls legend + stats -->
+          <footer class="md-panel-foot">
+            <div class="md-hints">
+              <span>Drag: Orbit</span>
+              <span>Scroll: Zoom</span>
+              <span>Right-Drag: Pan</span>
+              <span>WASD: Fly</span>
+            </div>
+            <div id="stats-badge" class="md-stats">Initializing WebGL…</div>
+          </footer>
+        </div>
+      </aside>
+
+      <!-- Top-right Historian's Landmark Field Card (appears when a pin or preset is selected) -->
+      <article id="landmark-card" class="md-card is-hidden" aria-live="polite">
+        <div class="md-card-head">
+          <div>
+            <div id="card-area" class="md-kicker">Western Citadel · Area SD</div>
+            <h2 id="card-title" class="md-card-title">The Great Bath</h2>
+          </div>
+          <button type="button" id="card-close" class="md-icon-btn" title="Close field note">×</button>
+        </div>
+        <p id="card-body" class="md-card-body"></p>
+        <div id="card-source" class="md-card-source"></div>
+        <div class="md-card-actions">
+          <button type="button" id="card-fly" class="md-primary-btn">Fly Here</button>
+        </div>
+      </article>
+
+      <!-- Bottom-center Camera Presets Dock -->
+      <nav class="md-dock" aria-label="Camera Presets">
+        <div id="camera-presets" class="md-dock-list"></div>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
